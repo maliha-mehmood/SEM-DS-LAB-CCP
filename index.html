@@ -1,0 +1,649 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Blood Donor Management System — HITMS Data Structures Lab</title>
+    <link rel="icon" type="image/svg+xml" href="assets/mark.svg">
+    <link rel="stylesheet" href="styles.css">
+    <script defer src="js/proposalData.js"></script>
+    <script defer src="js/dataStructures.js"></script>
+    <script defer src="js/bloodBankService.js"></script>
+    <script defer src="js/app.js"></script>
+</head>
+<body>
+
+
+    <div class="app-shell">
+        <!-- Mobile Top Bar -->
+        <header class="mobile-header">
+            <button type="button" id="mobile-menu-toggle" class="icon-btn mobile-menu-btn" aria-label="Toggle Navigation">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                    <line x1="3" y1="6" x2="21" y2="6"></line>
+                    <line x1="3" y1="12" x2="21" y2="12"></line>
+                    <line x1="3" y1="18" x2="21" y2="18"></line>
+                </svg>
+            </button>
+            <div class="mobile-brand">
+                <img src="assets/mark.svg" alt="BDMS Logo" class="mobile-logo-img">
+                <span>BDMS Portal</span>
+            </div>
+            <span class="badge badge-subtle" id="mobile-queue-pill">0 Queue</span>
+        </header>
+
+        <!-- Sidebar Backdrop on Mobile -->
+        <div id="sidebar-backdrop" class="sidebar-backdrop" hidden></div>
+
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar" id="sidebar" aria-label="Sidebar">
+            <div class="sidebar-brand">
+                <img src="assets/mark.svg" alt="Blood Donor Management System Logo" class="brand-logo-img">
+                <div class="brand-text">
+                    <div class="brand-title">BDMS Portal</div>
+                    <div class="brand-sub">HITMS · DS Lab (CS-B)</div>
+                </div>
+            </div>
+
+            <nav class="sidebar-nav" aria-label="Primary Navigation">
+                <div class="nav-section">Workspace</div>
+                <button type="button" class="nav-item active" data-view="cover">
+                    <svg class="nav-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M3 9.5L12 3l9 6.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1V9.5z"/>
+                    </svg>
+                    <span class="nav-label">Overview</span>
+                </button>
+
+                <button type="button" class="nav-item" data-view="dashboard">
+                    <svg class="nav-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <rect x="3" y="3" width="7" height="9" rx="1"/>
+                        <rect x="14" y="3" width="7" height="5" rx="1"/>
+                        <rect x="14" y="12" width="7" height="9" rx="1"/>
+                        <rect x="3" y="16" width="7" height="5" rx="1"/>
+                    </svg>
+                    <span class="nav-label">Dashboard</span>
+                </button>
+
+                <button type="button" class="nav-item" data-view="donors">
+                    <svg class="nav-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/>
+                        <circle cx="9" cy="7" r="4"/>
+                        <path d="M22 21v-2a4 4 0 0 0-3-3.87"/>
+                        <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+                    </svg>
+                    <span class="nav-label">Donors</span>
+                    <span class="nav-count" id="nav-donor-count">0</span>
+                </button>
+
+                <button type="button" class="nav-item" data-view="requests">
+                    <svg class="nav-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <line x1="8" y1="6" x2="21" y2="6"/>
+                        <line x1="8" y1="12" x2="21" y2="12"/>
+                        <line x1="8" y1="18" x2="21" y2="18"/>
+                        <circle cx="4" cy="6" r="1"/>
+                        <circle cx="4" cy="12" r="1"/>
+                        <circle cx="4" cy="18" r="1"/>
+                    </svg>
+                    <span class="nav-label">Requests Queue</span>
+                    <span class="nav-count" id="nav-queue-count">0</span>
+                </button>
+
+                <button type="button" class="nav-item" data-view="admin">
+                    <svg class="nav-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M9 11l3 3L22 4"/>
+                        <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/>
+                    </svg>
+                    <span class="nav-label">Admin Fulfillment</span>
+                </button>
+
+                <div class="nav-section">Resources & records</div>
+                <button type="button" class="nav-item" data-view="search">
+                    <svg class="nav-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <circle cx="11" cy="11" r="8"/>
+                        <line x1="21" y1="21" x2="16.65" y2="16.65"/>
+                    </svg>
+                    <span class="nav-label">Compatibility</span>
+                </button>
+
+                <button type="button" class="nav-item" data-view="chart">
+                    <svg class="nav-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <rect x="3" y="4" width="18" height="16" rx="2"/>
+                        <line x1="3" y1="10" x2="21" y2="10"/>
+                        <line x1="9" y1="4" x2="9" y2="20"/>
+                    </svg>
+                    <span class="nav-label">Blood Chart</span>
+                </button>
+
+                <button type="button" class="nav-item" data-view="donations">
+                    <svg class="nav-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/>
+                    </svg>
+                    <span class="nav-label">Donation History</span>
+                    <span class="nav-count" id="nav-donation-count">0</span>
+                </button>
+
+                <button type="button" class="nav-item" data-view="inspector">
+                    <svg class="nav-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <ellipse cx="12" cy="5" rx="9" ry="3"/>
+                        <path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/>
+                        <path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/>
+                    </svg>
+                    <span class="nav-label">DS Inspector</span>
+                </button>
+            </nav>
+
+            <div class="sidebar-footer">
+                <div class="demo-controls-label">Demo Controls</div>
+                <div class="sidebar-actions">
+                    <button type="button" class="btn btn-secondary btn-sm" id="btn-load-sample">Load Sample</button>
+                    <button type="button" class="btn btn-ghost btn-sm" id="btn-clear-data">Reset</button>
+                </div>
+                <div class="java-ref-note">
+                    <code>ArrayList</code> · <code>HashMap</code> · <code>Queue</code>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Workspace -->
+        <main class="main-content">
+            <header class="topbar">
+                <div class="topbar-title-group">
+                    <h1 class="page-heading" id="page-title">Overview</h1>
+                    <p class="page-subtitle" id="page-subtitle">Blood donor management portal</p>
+                </div>
+                <div class="topbar-stats">
+                    <div class="mini-stat">
+                        <span class="mini-stat-label">Donors</span>
+                        <strong id="top-donors-count">0</strong>
+                    </div>
+                    <div class="mini-stat">
+                        <span class="mini-stat-label">Queue</span>
+                        <strong id="top-queue-count">0</strong>
+                    </div>
+                    <div class="mini-stat">
+                        <span class="mini-stat-label">Donations</span>
+                        <strong id="top-donations-count">0</strong>
+                    </div>
+                </div>
+            </header>
+
+            <!-- VIEW 1: OVERVIEW -->
+            <section id="view-cover" class="view active" aria-labelledby="page-title">
+                <div id="cover-container"></div>
+            </section>
+
+            <!-- VIEW 2: DASHBOARD -->
+            <section id="view-dashboard" class="view" hidden>
+                <div class="kpi-grid" id="dashboard-kpis"></div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <div>
+                            <h2>Blood Group Inventory (HashMap Buckets)</h2>
+                            <p class="muted">Select any blood group to inspect registered donors via <code>HashMap.get(group)</code>.</p>
+                        </div>
+                        <div class="btn-group">
+                            <button type="button" class="btn btn-primary btn-sm" data-goto="donors">+ Register Donor</button>
+                            <button type="button" class="btn btn-secondary btn-sm" data-goto="requests">+ Add Request</button>
+                            <button type="button" class="btn btn-secondary btn-sm" data-goto="admin">Admin Fulfillment</button>
+                        </div>
+                    </div>
+                    <div class="blood-grid" id="dashboard-blood-grid"></div>
+                </div>
+
+                <div class="two-col-grid">
+                    <div class="card">
+                        <div class="card-header">
+                            <h3>Next in FIFO Queue</h3>
+                            <button type="button" class="btn btn-link btn-sm" data-goto="requests">Open Queue →</button>
+                        </div>
+                        <div id="dashboard-next-request"></div>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-header">
+                            <h3>Recent Donations</h3>
+                            <button type="button" class="btn btn-link btn-sm" data-goto="donations">View History →</button>
+                        </div>
+                        <div id="dashboard-recent-donations"></div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- VIEW 3: DONOR MANAGEMENT -->
+            <section id="view-donors" class="view" hidden>
+                <div class="split-layout">
+                    <div class="card">
+                        <div class="card-header">
+                            <div>
+                                <h2>Register Donor</h2>
+                                <p class="muted">Stores in <code>ArrayList</code> and indexes by group in <code>HashMap</code>.</p>
+                            </div>
+                        </div>
+                        <form id="register-donor-form" novalidate>
+                            <div class="form-group">
+                                <label for="donor-name">Full Name *</label>
+                                <input type="text" id="donor-name" placeholder="e.g. Ayesha Khan" required>
+                            </div>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="donor-age">Age (18–100) *</label>
+                                    <input type="number" id="donor-age" min="18" max="100" placeholder="24" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="donor-blood-group">Blood Group *</label>
+                                    <select id="donor-blood-group" required>
+                                        <option value="">Select group...</option>
+                                        <option value="A+">A+</option>
+                                        <option value="A-">A-</option>
+                                        <option value="B+">B+</option>
+                                        <option value="B-">B-</option>
+                                        <option value="AB+">AB+</option>
+                                        <option value="AB-">AB-</option>
+                                        <option value="O+">O+</option>
+                                        <option value="O-">O-</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label for="donor-contact">Contact Number *</label>
+                                <input type="text" id="donor-contact" placeholder="+923001234567" required>
+                                <small class="field-hint">7 to 15 digits, optional leading +.</small>
+                            </div>
+                            <div id="register-donor-error" class="form-error" hidden></div>
+                            <button type="submit" class="btn btn-primary btn-block">Register Donor</button>
+                        </form>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-header">
+                            <div>
+                                <h2>Registered Donors</h2>
+                                <p class="muted" id="donors-table-summary">Showing 0 donors</p>
+                            </div>
+                            <div class="search-box">
+                                <input type="search" id="donor-filter-input" placeholder="Filter by ID, name, contact, or group...">
+                            </div>
+                        </div>
+                        <div class="table-wrap">
+                            <table class="data-table">
+                                <thead>
+                                    <tr>
+                                        <th>ID</th>
+                                        <th>Name</th>
+                                        <th>Age</th>
+                                        <th>Contact</th>
+                                        <th>Group</th>
+                                        <th class="col-actions">Action</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="donors-table-body"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- VIEW 4: BLOOD REQUESTS FIFO QUEUE -->
+            <section id="view-requests" class="view" hidden>
+                <div class="split-layout">
+                    <div class="card">
+                        <div class="card-header">
+                            <div>
+                                <h2>Add Recipient Request</h2>
+                                <p class="muted">Enqueues at the tail of <code>Queue&lt;BloodRequest&gt;</code>.</p>
+                            </div>
+                        </div>
+                        <form id="add-request-form" novalidate>
+                            <div class="form-group">
+                                <label for="request-patient">Patient / Recipient Name *</label>
+                                <input type="text" id="request-patient" placeholder="e.g. Fatima Noor" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="request-hospital">Hospital / Clinic Name *</label>
+                                <input type="text" id="request-hospital" placeholder="e.g. Liaquat University Hospital" required>
+                            </div>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="request-blood-group">Required Group *</label>
+                                    <select id="request-blood-group" required>
+                                        <option value="">Select group...</option>
+                                        <option value="A+">A+</option>
+                                        <option value="A-">A-</option>
+                                        <option value="B+">B+</option>
+                                        <option value="B-">B-</option>
+                                        <option value="AB+">AB+</option>
+                                        <option value="AB-">AB-</option>
+                                        <option value="O+">O+</option>
+                                        <option value="O-">O-</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label for="request-units">Units Needed (1–100) *</label>
+                                    <input type="number" id="request-units" min="1" max="100" value="1" required>
+                                </div>
+                            </div>
+                            <div id="add-request-error" class="form-error" hidden></div>
+                            <button type="submit" class="btn btn-primary btn-block">Enqueue Blood Request</button>
+                        </form>
+                    </div>
+
+                    <div class="stack-col">
+                        <div class="card">
+                            <div class="card-header">
+                                <div>
+                                    <h2>Next in Queue (FIFO Head)</h2>
+                                    <p class="muted">Inspects via <code>Queue.peek()</code> and removes via <code>Queue.poll()</code>.</p>
+                                </div>
+                                <span class="badge badge-crimson">FIFO</span>
+                            </div>
+                            <div id="fifo-process-panel"></div>
+                        </div>
+
+                        <div class="card">
+                            <div class="card-header">
+                                <div>
+                                    <h2>Pending Requests Queue</h2>
+                                    <p class="muted" id="queue-summary">0 pending requests</p>
+                                </div>
+                            </div>
+                            <div id="pending-queue-list"></div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- VIEW 5: ADMIN COMPLETE DONATION PROCESS -->
+            <section id="view-admin" class="view" hidden>
+                <div class="two-col-grid admin-grid">
+                    <div class="card">
+                        <div class="card-header">
+                            <div>
+                                <h2>Admin: Complete Donation Process</h2>
+                                <p class="muted">Match a registered donor with a pending recipient request. Donation completes only when blood group compatibility, units needed, and screening checks pass.</p>
+                            </div>
+                            <span class="badge badge-crimson">Admin Gate</span>
+                        </div>
+
+                        <form id="admin-complete-form" novalidate>
+                            <div class="form-group">
+                                <label for="admin-request-select">1. Pending Recipient Request *</label>
+                                <select id="admin-request-select" required></select>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="admin-donor-select">2. Registered Donor *</label>
+                                <select id="admin-donor-select" required></select>
+                            </div>
+
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="admin-units">3. Units to Donate *</label>
+                                    <input type="number" id="admin-units" min="1" max="100" value="1" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="admin-date">Completion Date *</label>
+                                    <input type="date" id="admin-date" required>
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="admin-notes">Admin Verification Notes</label>
+                                <input type="text" id="admin-notes" placeholder="e.g. Cross-match & hemoglobin screening passed">
+                            </div>
+
+                            <label class="verification-box">
+                                <input type="checkbox" id="admin-medical-verified">
+                                <span>I confirm blood-bank cross-match and medical eligibility screening have been verified by a qualified professional.</span>
+                            </label>
+
+                            <div id="admin-complete-error" class="form-error" hidden></div>
+
+                            <button type="submit" class="btn btn-primary btn-block" id="btn-admin-complete">
+                                Complete Donation Process
+                            </button>
+                        </form>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-header">
+                            <div>
+                                <h2>Pre-Completion Eligibility Checks</h2>
+                                <p class="muted">All checks must pass before the donation is recorded and the recipient request is fulfilled.</p>
+                            </div>
+                        </div>
+                        <div id="admin-checks-panel" class="checks-list"></div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <div>
+                            <h3>Fulfilled Recipient Requests</h3>
+                            <p class="muted" id="fulfilled-summary">0 completed fulfillments</p>
+                        </div>
+                    </div>
+                    <div class="table-wrap">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>Req ID</th>
+                                    <th>Recipient</th>
+                                    <th>Hospital</th>
+                                    <th>Group</th>
+                                    <th>Units</th>
+                                    <th>Donor</th>
+                                    <th>Method</th>
+                                    <th>Date</th>
+                                </tr>
+                            </thead>
+                            <tbody id="fulfilled-table-body"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- VIEW 6: SEARCH & COMPATIBILITY -->
+            <section id="view-search" class="view" hidden>
+                <div class="two-col-grid">
+                    <div class="card">
+                        <div class="card-header">
+                            <div>
+                                <h2>Exact Blood Group Search</h2>
+                                <p class="muted">Direct <code>HashMap&lt;String, ArrayList&lt;Donor&gt;&gt;</code> bucket lookup.</p>
+                            </div>
+                        </div>
+                        <form id="exact-search-form" class="inline-form">
+                            <div class="form-group">
+                                <label for="exact-search-group">Required Blood Group</label>
+                                <select id="exact-search-group">
+                                    <option value="A+">A+</option>
+                                    <option value="A-">A-</option>
+                                    <option value="B+">B+</option>
+                                    <option value="B-">B-</option>
+                                    <option value="AB+">AB+</option>
+                                    <option value="AB-">AB-</option>
+                                    <option value="O+">O+</option>
+                                    <option value="O-">O-</option>
+                                </select>
+                            </div>
+                            <button type="submit" class="btn btn-primary">Search</button>
+                        </form>
+                        <div id="exact-search-results" class="results-area"></div>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-header">
+                            <div>
+                                <h2>Compatible Donor Search</h2>
+                                <p class="muted">Preliminary ABO/Rh red-cell compatibility lookup for a recipient.</p>
+                            </div>
+                        </div>
+                        <form id="compatible-search-form" class="inline-form">
+                            <div class="form-group">
+                                <label for="compatible-recipient-group">Recipient Blood Group</label>
+                                <select id="compatible-recipient-group">
+                                    <option value="A+">A+</option>
+                                    <option value="A-">A-</option>
+                                    <option value="B+">B+</option>
+                                    <option value="B-">B-</option>
+                                    <option value="AB+">AB+</option>
+                                    <option value="AB-">AB-</option>
+                                    <option value="O+">O+</option>
+                                    <option value="O-">O-</option>
+                                </select>
+                            </div>
+                            <button type="submit" class="btn btn-primary">Find Matches</button>
+                        </form>
+                        <div class="alert alert-warning">
+                            Preliminary ABO/Rh red-cell matches only. A qualified medical professional must confirm actual donor suitability before transfusion.
+                        </div>
+                        <div id="compatible-search-results" class="results-area"></div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- VIEW 6B: WORLDWIDE BLOOD COMPATIBILITY CHART -->
+            <section id="view-chart" class="view" hidden>
+                <div class="card">
+                    <div class="card-header">
+                        <div>
+                            <h2>Worldwide Donor–Recipient Blood Compatibility</h2>
+                            <p class="muted">Standard ABO / Rh red-blood-cell matching configuration showing which blood groups each type accepts and donates to.</p>
+                        </div>
+                        <span class="badge badge-crimson">ABO / Rh Standard</span>
+                    </div>
+                    <div id="blood-chart-content"></div>
+                </div>
+            </section>
+
+            <!-- VIEW 7: DONATION HISTORY -->
+            <section id="view-donations" class="view" hidden>
+                <div class="split-layout">
+                    <div class="card">
+                        <div class="card-header">
+                            <div>
+                                <h2>Log Direct Donation</h2>
+                                <p class="muted">Adds a record directly to <code>ArrayList&lt;DonationRecord&gt;</code>.</p>
+                            </div>
+                        </div>
+                        <form id="add-donation-form" novalidate>
+                            <div class="form-group">
+                                <label for="donation-donor-select">Registered Donor *</label>
+                                <select id="donation-donor-select" required></select>
+                            </div>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="donation-units">Units (1–100) *</label>
+                                    <input type="number" id="donation-units" min="1" max="100" value="1" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="donation-date">Date *</label>
+                                    <input type="date" id="donation-date" required>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label for="donation-notes">Notes *</label>
+                                <textarea id="donation-notes" rows="3" placeholder="e.g. Voluntary donation drive" required></textarea>
+                            </div>
+                            <div id="add-donation-error" class="form-error" hidden></div>
+                            <button type="submit" class="btn btn-primary btn-block">Save Donation Record</button>
+                        </form>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-header">
+                            <div>
+                                <h2>Donation History</h2>
+                                <p class="muted" id="donations-summary">0 donation records</p>
+                            </div>
+                        </div>
+                        <div class="table-wrap">
+                            <table class="data-table">
+                                <thead>
+                                    <tr>
+                                        <th>ID</th>
+                                        <th>Donor</th>
+                                        <th>Group</th>
+                                        <th>Units</th>
+                                        <th>Date</th>
+                                        <th>Recipient / Notes</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="donations-table-body"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- VIEW 8: DATA STRUCTURES LIVE INSPECTOR -->
+            <section id="view-inspector" class="view" hidden>
+                <div class="card">
+                    <div class="card-header">
+                        <div>
+                            <h2>Live Data Structures Inspector</h2>
+                            <p class="muted">Real-time internal state of <code>ArrayList</code>, <code>HashMap</code>, and <code>Queue</code>.</p>
+                        </div>
+                        <span class="badge badge-subtle">Live Memory View</span>
+                    </div>
+                    <div id="inspector-content"></div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Update Donor Modal -->
+    <div class="modal-backdrop" id="edit-donor-modal" hidden>
+        <div class="modal" role="dialog" aria-modal="true" aria-labelledby="edit-donor-title">
+            <div class="modal-header">
+                <h3 id="edit-donor-title">Update Donor Information</h3>
+                <button type="button" class="icon-btn" id="close-edit-modal" aria-label="Close">
+                    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                        <line x1="18" y1="6" x2="6" y2="18"></line>
+                        <line x1="6" y1="6" x2="18" y2="18"></line>
+                    </svg>
+                </button>
+            </div>
+            <form id="edit-donor-form" novalidate>
+                <input type="hidden" id="edit-donor-id">
+                <div class="form-group">
+                    <label for="edit-donor-name">Full Name *</label>
+                    <input type="text" id="edit-donor-name" required>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="edit-donor-age">Age (18–100) *</label>
+                        <input type="number" id="edit-donor-age" min="18" max="100" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="edit-donor-group">Blood Group *</label>
+                        <select id="edit-donor-group" required>
+                            <option value="A+">A+</option>
+                            <option value="A-">A-</option>
+                            <option value="B+">B+</option>
+                            <option value="B-">B-</option>
+                            <option value="AB+">AB+</option>
+                            <option value="AB-">AB-</option>
+                            <option value="O+">O+</option>
+                            <option value="O-">O-</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="edit-donor-contact">Contact Number *</label>
+                    <input type="text" id="edit-donor-contact" required>
+                </div>
+                <p class="muted small-note">Changing blood group re-indexes the donor inside <code>HashMap</code> automatically.</p>
+                <div id="edit-donor-error" class="form-error" hidden></div>
+                <div class="modal-actions">
+                    <button type="button" class="btn btn-ghost" id="cancel-edit-modal">Cancel</button>
+                    <button type="submit" class="btn btn-primary">Save Changes</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Toast Container -->
+    <div id="toast-container" class="toast-container" aria-live="polite"></div>
+</body>
+</html>
